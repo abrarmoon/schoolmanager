@@ -1,0 +1,100 @@
+Software Requirements Specification (SRS)
+Project: SchoolManager
+Version: 1.1.0 (MVP Baseline)
+Date: 2026-03-30
+
+1. Purpose
+This document defines the MVP requirements for a web-based school management system. It is the single source of truth for development, testing, and deployment.
+
+2. Product Scope (MVP)
+The system will support daily school operations for one organization with optional multi-branch support.
+Primary modules in MVP:
+- Authentication and role-based access control (RBAC)
+- Student admission and profile management
+- Class and section management
+- Attendance management (daily)
+- Exam and marks entry
+- Fee invoice and payment recording (manual entry first)
+- Notice board and basic dashboard stats
+
+3. User Roles
+- Super Admin: full access, branch and system settings
+- Admin/HR: student, teacher, fee, and academic operations
+- Teacher: attendance, marks, class-related views
+- Student/Parent: view attendance, results, invoices, notices
+
+4. Functional Requirements
+4.1 Authentication
+- Secure login with email and password
+- JWT access token for API access
+- Password hashing (bcrypt)
+- Logout on client (token removal)
+
+4.2 RBAC
+- Every API endpoint must validate token and role permission
+- Unauthorized requests must return 401/403 JSON errors
+
+4.3 Student Information System
+- Create, update, list, and view student profiles
+- Required fields: admission number, full name, class, section, guardian name, guardian phone
+- Admission number must be unique per branch
+
+4.4 Academic Core
+- CRUD for classes, sections, and subjects
+- Assign students to class and section
+
+4.5 Attendance
+- Mark attendance per class/section/date
+- Attendance status: present, absent, late
+- Prevent duplicate attendance entries for same student/date
+
+4.6 Exams and Marks
+- Create exam definitions
+- Record marks by subject for each student
+- Grade calculation rules are configurable but can start with fixed scale
+
+4.7 Finance
+- Create invoice by student and fee category
+- Record payment transactions (manual payment mode for MVP)
+- View due amount and payment history
+
+4.8 Notices
+- Admin can create and publish notices
+- Students and parents can view published notices
+
+5. Non-Functional Requirements
+- Performance: P95 API response under 500 ms for normal list operations
+- UI load target: under 2 seconds on normal broadband
+- Availability target: 99.5% for MVP environment
+- Security:
+  - TLS required in production
+  - Prepared statements for all SQL queries
+  - Input validation on all write endpoints
+  - Basic audit log for create/update/delete operations
+- Scalability: architecture should support 5,000 active users and horizontal read scaling later
+
+6. API Conventions
+- Base path: /api/v1
+- JSON request/response only
+- Standard response shape:
+  - success: boolean
+  - message: string
+  - data: object or array
+
+7. Out of Scope (Post-MVP)
+- AI-based attendance (face recognition)
+- Online payment gateway integration (SSLCommerz/bKash live)
+- Advanced analytics and prediction
+- Mobile app
+
+8. Acceptance Criteria (MVP Exit)
+- Super Admin can create role users
+- Admin can fully manage students and classes
+- Teacher can submit attendance and marks
+- Student/Parent can view attendance, results, and invoices
+- Core actions are protected by RBAC and logged
+
+9. Suggested Delivery Phases
+- Phase 1: Auth, RBAC, users, students, classes
+- Phase 2: Attendance, exams, marks
+- Phase 3: Fees, notices, dashboard, audit improvements
